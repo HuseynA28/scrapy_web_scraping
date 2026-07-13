@@ -1,0 +1,15 @@
+requests
+beautifulsoup4
+html5lib
+lxml
+pandas
+numpy
+ipykernel
+selenium
+webdriver-manager
+Scrapy
+brotli
+duckdb
+scrapy-rotating-proxies
+scrapeops-scrapy-proxy-sdk
+scrapyd-client

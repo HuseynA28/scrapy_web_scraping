@@ -6,11 +6,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Install the newer ScrapydWeb (v1.6.0) from GitHub, which supports Python 3.9-3.12
 RUN pip install --no-cache-dir git+https://github.com/my8100/scrapydweb.git
-
-EXPOSE 5000
 
 COPY docker/scrapydweb_settings_v11.py /app/scrapydweb_settings_v11.py
 
-CMD ["scrapydweb"]
+CMD scrapydweb --bind 0.0.0.0 --port $PORT

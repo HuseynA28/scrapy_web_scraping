@@ -1,0 +1,156 @@
+2026-07-13 09:20:48 [scrapy.utils.log] INFO: Scrapy 2.17.0 started (bot: bookscraper)
+2026-07-13 09:20:48 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.14.6',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.10.20 (main, Jul  6 2026, 21:47:13) [GCC 14.2.0]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Linux-6.8.0-1052-azure-x86_64-with-glibc2.41'}
+2026-07-13 09:20:48 [scrapy.crawler] DEBUG: Using AsyncCrawlerProcess
+2026-07-13 09:20:48 [asyncio] DEBUG: Using selector: EpollSelector
+2026-07-13 09:20:48 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-13 09:20:48 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.asyncioreactor.AsyncioSelectorReactor
+2026-07-13 09:20:48 [scrapy.utils.log] DEBUG: Using asyncio event loop: asyncio.unix_events._UnixSelectorEventLoop
+2026-07-13 09:20:48 [scrapy.extensions.telnet] INFO: Telnet Password: f77c99d541b187dc
+2026-07-13 09:20:48 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-13 09:20:48 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'bookscraper',
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'DOWNLOAD_DELAY': 1,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': '/app/logs/bookscraper/toscrapeBooks/2026-07-13T09_20_45.log',
+ 'NEWSPIDER_MODULE': 'bookscraper.spiders',
+ 'SPIDER_MODULES': ['bookscraper.spiders']}
+2026-07-13 09:20:48 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'bookscraper.middlewares.FakeBrowserHeaderMiddlewareManual',
+ 'bookscraper.middlewares.FakeUserAgentMiddlewareManual',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-13 09:20:48 [py.warnings] WARNING: /usr/local/lib/python3.10/site-packages/scrapy/core/downloader/middleware.py:46: ScrapyDeprecationWarning: FakeBrowserHeaderMiddlewareManual.process_request() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_request)
+
+2026-07-13 09:20:48 [py.warnings] WARNING: /usr/local/lib/python3.10/site-packages/scrapy/core/downloader/middleware.py:46: ScrapyDeprecationWarning: FakeUserAgentMiddlewareManual.process_request() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_request)
+
+2026-07-13 09:20:48 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-13 09:20:49 [scrapy.middleware] INFO: Enabled item pipelines:
+['bookscraper.pipelines.BookscraperPipeline',
+ 'bookscraper.pipelines.SavetoDuckDBPipeline']
+2026-07-13 09:20:49 [py.warnings] WARNING: /usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py:49: ScrapyDeprecationWarning: BookscraperPipeline.process_item() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_item)
+
+2026-07-13 09:20:49 [py.warnings] WARNING: /usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py:43: ScrapyDeprecationWarning: SavetoDuckDBPipeline.open_spider() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.open_spider)
+
+2026-07-13 09:20:49 [py.warnings] WARNING: /usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py:46: ScrapyDeprecationWarning: SavetoDuckDBPipeline.close_spider() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.close_spider)
+
+2026-07-13 09:20:49 [py.warnings] WARNING: /usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py:49: ScrapyDeprecationWarning: SavetoDuckDBPipeline.process_item() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_item)
+
+2026-07-13 09:20:49 [scrapy.core.engine] INFO: Spider opened
+2026-07-13 09:20:49 [scrapy.core.engine] INFO: Closing spider (shutdown)
+2026-07-13 09:20:49 [scrapy.core.engine] ERROR: Scraper close failure
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/scrapy/crawler.py", line 222, in crawl_async
+    await self.engine.open_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/core/engine.py", line 544, in open_spider_async
+    await self.scraper.open_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/core/scraper.py", line 174, in open_spider_async
+    await self.itemproc.open_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 130, in open_spider_async
+    await self._process_parallel("open_spider")
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 117, in _process_parallel
+    return await self._process_parallel_asyncio(methodname)
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 111, in _process_parallel_asyncio
+    awaitables = [self.get_awaitable(m) for m in methods]
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 111, in <listcomp>
+    awaitables = [self.get_awaitable(m) for m in methods]
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 98, in get_awaitable
+    result = method(self._spider)
+  File "/app/eggs/bookscraper/1783933624.egg/bookscraper/pipelines.py", line 36, in open_spider
+    output_dir = '/app/output' if os.path.isdir('/app/output') else '.'
+NameError: name 'os' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/scrapy/core/engine.py", line 629, in close_spider_async
+    await self.scraper.close_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/core/scraper.py", line 199, in close_spider_async
+    await self.itemproc.close_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 142, in close_spider_async
+    await self._process_parallel("close_spider")
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 117, in _process_parallel
+    return await self._process_parallel_asyncio(methodname)
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 111, in _process_parallel_asyncio
+    awaitables = [self.get_awaitable(m) for m in methods]
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 111, in <listcomp>
+    awaitables = [self.get_awaitable(m) for m in methods]
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 98, in get_awaitable
+    result = method(self._spider)
+  File "/app/eggs/bookscraper/1783933624.egg/bookscraper/pipelines.py", line 82, in close_spider
+    self.conn.close()
+AttributeError: 'SavetoDuckDBPipeline' object has no attribute 'conn'
+2026-07-13 09:20:49 [scrapy.utils.signal] ERROR: Error caught on signal handler: <bound method CoreStats.spider_closed of <scrapy.extensions.corestats.CoreStats object at 0x760e19087160>>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/scrapy/utils/signal.py", line 192, in handler
+    robustApply(
+  File "/usr/local/lib/python3.10/site-packages/pydispatch/robustapply.py", line 55, in robustApply
+    return receiver(*arguments, **named)
+  File "/usr/local/lib/python3.10/site-packages/scrapy/extensions/corestats.py", line 44, in spider_closed
+    assert self.start_time is not None
+AssertionError
+2026-07-13 09:20:49 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'items_per_minute': None, 'responses_per_minute': None}
+2026-07-13 09:20:49 [scrapy.core.engine] INFO: Spider closed (shutdown)
+2026-07-13 09:20:49 [asyncio] ERROR: Task exception was never retrieved
+future: <Task finished name='Task-1' coro=<AsyncCrawlerRunner._crawl_and_track() done, defined at /usr/local/lib/python3.10/site-packages/scrapy/crawler.py:576> exception=NameError("name 'os' is not defined")>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/scrapy/crawler.py", line 580, in _crawl_and_track
+    await crawler.crawl_async(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/scrapy/crawler.py", line 222, in crawl_async
+    await self.engine.open_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/core/engine.py", line 544, in open_spider_async
+    await self.scraper.open_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/core/scraper.py", line 174, in open_spider_async
+    await self.itemproc.open_spider_async()
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 130, in open_spider_async
+    await self._process_parallel("open_spider")
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 117, in _process_parallel
+    return await self._process_parallel_asyncio(methodname)
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 111, in _process_parallel_asyncio
+    awaitables = [self.get_awaitable(m) for m in methods]
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 111, in <listcomp>
+    awaitables = [self.get_awaitable(m) for m in methods]
+  File "/usr/local/lib/python3.10/site-packages/scrapy/pipelines/__init__.py", line 98, in get_awaitable
+    result = method(self._spider)
+  File "/app/eggs/bookscraper/1783933624.egg/bookscraper/pipelines.py", line 36, in open_spider
+    output_dir = '/app/output' if os.path.isdir('/app/output') else '.'
+NameError: name 'os' is not defined

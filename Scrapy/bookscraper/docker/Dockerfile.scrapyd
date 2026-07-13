@@ -1,0 +1,34 @@
+# Python 3.10 — compatible with Scrapyd and its dependencies
+FROM python:3.10-slim
+
+# Install build deps for lxml/Twisted, then clean up
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libxml2-dev \
+    libxslt1-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Scrapyd + common scraping libs
+RUN pip install --no-cache-dir \
+    scrapy \
+    scrapyd \
+    scrapyd-client \
+    logparser \
+    duckdb \
+    python-dotenv \
+    scrapy-rotating-proxies\
+    scrapeops-scrapy-proxy-sdk\
+    pandas
+
+
+# Scrapyd config: listen on all interfaces so the dashboard container can reach it
+RUN mkdir -p /etc/scrapyd
+COPY docker/scrapyd.conf /etc/scrapyd/scrapyd.conf
+
+# Scrapyd API port
+EXPOSE 6800
+
+# Run logparser in the background (for job stats) and scrapyd in the foreground
+CMD logparser --dir /app/logs & scrapyd

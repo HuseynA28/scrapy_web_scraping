@@ -1,0 +1,25 @@
+services:
+  scrapyd:
+    build:
+      context: ..                                 
+      dockerfile: docker/Dockerfile.scrapyd       
+    container_name: scrapyd
+    ports:
+      - "6800:6800"
+    volumes:
+      - ../data/eggs:/app/eggs
+      - ../data/logs:/app/logs
+      - ../data/dbs:/app/dbs
+      - ../data/output:/app/output 
+    restart: unless-stopped
+
+  scrapydweb:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.scrapydweb
+    container_name: scrapydweb
+    ports:
+      - "5000:5000"
+    depends_on:
+      - scrapyd
+    restart: unless-stopped
